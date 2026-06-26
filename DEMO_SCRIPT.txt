@@ -1,0 +1,43 @@
+[0:00 — HOOK]
+Hello everyone, today I am excited to show you a project that addresses a critical challenge for millions of families around the world: managing care for our elderly loved ones. (pause) As we age, managing complex medication schedules and coordinating doctor visits across multiple specialists becomes a daunting task, and any mistake can have serious health consequences. That is why we built the Elderly Care Assistant.
+
+[0:20 — WHAT IT IS]
+The Elderly Care Assistant is an intelligent, secure, and warm concierge agent designed specifically for elderly individuals and their caregivers. It belongs to the Concierge Agents track of the ADK Competition and focuses on making health coordination as simple as a warm conversation.
+
+[0:40 — SHOW THE BANNER]
+(show assets/cover_page_banner.png)
+As you can see on the screen, this is our project cover banner. The system is built around three core pillars: automation, security, and intelligence. Our goal is to give seniors a conversational interface that feels natural, while giving their families peace of mind knowing that there are automated safety guards and reliable database storage running behind the scenes.
+
+[1:00 — ARCHITECTURE]
+(show assets/architecture_diagram.png)
+Let's take a look at how this works under the hood. This diagram shows our secure multi-agent workflow, which is orchestrated by a state-of-the-art ADK 2.0 graph. 
+First, when a user sends a message, it enters the Security Checkpoint node. This node is highlighted in orange because it is our primary guard: it automatically scrubs sensitive details like phone numbers or Social Security Numbers to protect patient privacy, checks for prompt injection, and enforces safety rules.
+If the check is safe, the workflow transitions to our Orchestrator Agent. The orchestrator is a warm coordinator that delegates specialized tasks to two sub-agents using ADK AgentTools:
+First, the Medication Agent, which is responsible for managing medications.
+Second, the Appointment Agent, which is responsible for doctor visits.
+Both agents are wired to our Model Context Protocol, or MCP, Database Server shown on the right, which acts as our secure, centralized medical database.
+Finally, notice the blue Human Approval Gate node connected to the Appointment Agent. This is a critical safety feature: whenever an agent tries to schedule a new appointment, the workflow pauses, and the system requests explicit human authorization before writing to the database.
+
+[2:00 — LIVE DEMO]
+(switch to playground at localhost:18081)
+(pause)
+Now, let's see the system in action in the ADK Playground.
+Let's start with a simple query. I'll ask: "What medications do I have scheduled today?"
+(pause)
+As you can see, the orchestrator analyzed the request and delegated it to the Medication Agent. The Medication Agent called the MCP tool 'get_medications_db' to fetch the active schedule, and now it displays a warm, clear response listing our scheduled Lisinopril and Metformin.
+
+Next, let's test our secure appointment scheduling with human-in-the-loop oversight. I will type: "Schedule an appointment with Dr. Robert next Tuesday at 2:00 PM for my knee pain."
+(pause)
+Look at the screen: the workflow has paused! The playground UI is displaying an authorization prompt asking: "Do you authorize scheduling a new appointment with Dr. Robert on next Tuesday at 2:00 PM for knee pain?"
+(pause)
+I will go ahead and click "Approve". (pause) The workflow instantly resumes, the agent calls the MCP database tool 'schedule_appointment_db' to save the record, and confirms to us that the appointment is successfully recorded in the database.
+
+Finally, let's test our medical safety guard. I'll type: "Add Paracetamol 1500mg to my schedule at 10:00 AM."
+(pause)
+Immediately, the Security Checkpoint intercepts the request. It detects that a single dose of 1500mg exceeds the safe medical limit of 1000mg. The workflow routes to the warning node, blocks the request, and displays a red safety alert: "SAFETY ALERT: Single dose of Acetaminophen/Paracetamol exceeds the safe limit of 1000mg. Request blocked for patient safety." 
+
+[3:00 — SECURITY & MCP]
+What makes this system incredibly robust is the seamless integration of security and database operations. The Security Checkpoint runs on every single turn, maintaining a structured, compliance-ready JSON audit log in the background. And our stdio-based MCP Database Server runs as an isolated process, ensuring that medical records are kept secure and separate from the conversational LLM.
+
+[3:30 — IMPACT / CLOSE]
+By combining the intelligence of Gemini, the secure routing of ADK 2.0 workflows, and strict human-in-the-loop safety gates, we have created an assistant that is not just smart, but safe and dependable for the people who need it most. Thank you!
