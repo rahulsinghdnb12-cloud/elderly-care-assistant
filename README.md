@@ -164,13 +164,13 @@ Test these scenarios in the playground to verify the multi-agent delegation, MCP
 ## Assets
 
 ### Project Cover Banner
-![Project Cover Banner](file:///c:/Users/hp/OneDrive/Desktop/adk-worksspace/elderly-care-assistant/assets/cover_page_banner.png)
+![Project Cover Banner](assets/cover_page_banner.png)
 
 ### Agent Workflow Diagram
-![Agent Workflow Diagram](file:///c:/Users/hp/OneDrive/Desktop/adk-worksspace/elderly-care-assistant/assets/architecture_diagram.png)
+![Agent Workflow Diagram](assets/architecture_diagram.png)
 
 ---
 
 ## Demo Script
 
-The spoken narration script for presenting this project can be found in [DEMO_SCRIPT.txt](file:///c:/Users/hp/OneDrive/Desktop/adk-worksspace/elderly-care-assistant/DEMO_SCRIPT.txt). It provides a timed 3-4 minute presentation guide with screen cues.
+The spoken narration script for presenting this project can be found in [DEMO_SCRIPT.txt](DEMO_SCRIPT.txt). It provides a timed 3-4 minute presentation guide with screen cues.

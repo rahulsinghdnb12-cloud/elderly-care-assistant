@@ -42,10 +42,10 @@ graph TD
 ```
 
 ### Components and File References
-* **Entrypoint & Graph Wiring:** [`app/agent.py`](file:///c:/Users/hp/OneDrive/Desktop/adk-worksspace/elderly-care-assistant/app/agent.py) houses the complete graph definition (`edges`), the `Workflow` compilation, and the `App` initialization.
-* **Shared State Schema:** `CareState` in [`app/agent.py`](file:///c:/Users/hp/OneDrive/Desktop/adk-worksspace/elderly-care-assistant/app/agent.py#L30-L39) manages session-wide variables, including audit logs, patient identity, and temporary appointment states.
-* **Simulated Backend Database (MCP Server):** [`app/mcp_server.py`](file:///c:/Users/hp/OneDrive/Desktop/adk-worksspace/elderly-care-assistant/app/mcp_server.py) runs as a standalone process and hosts the medication and appointment databases.
-* **Security Checkpoint Node:** [`app/agent.py:security_checkpoint`](file:///c:/Users/hp/OneDrive/Desktop/adk-worksspace/elderly-care-assistant/app/agent.py#L182-L256) intercepts incoming user messages to scrub PII, check for prompt injection, and enforce dose safety limits.
+* **Entrypoint & Graph Wiring:** [`app/agent.py`](app/agent.py) houses the complete graph definition (`edges`), the `Workflow` compilation, and the `App` initialization.
+* **Shared State Schema:** `CareState` in [`app/agent.py`](app/agent.py#L30-L39) manages session-wide variables, including audit logs, patient identity, and temporary appointment states.
+* **Simulated Backend Database (MCP Server):** [`app/mcp_server.py`](app/mcp_server.py) runs as a standalone process and hosts the medication and appointment databases.
+* **Security Checkpoint Node:** [`app/agent.py:security_checkpoint`](app/agent.py#L182-L256) intercepts incoming user messages to scrub PII, check for prompt injection, and enforce dose safety limits.
 
 ---
 
@@ -59,10 +59,10 @@ We define a robust, non-linear graph with static nodes and edges. It utilizes or
 * It uses **AgentTools** to delegate specialized tasks to the `medication_agent` and `appointment_agent` sub-agents. This isolates prompts and instructions, improving accuracy and reducing token usage.
 
 ### Model Context Protocol (MCP) Server
-We implement an stdio-based MCP Server exposing four specialized tools. The agents consume these tools via `McpToolset` in [`app/agent.py`](file:///c:/Users/hp/OneDrive/Desktop/adk-worksspace/elderly-care-assistant/app/agent.py#L96-L105).
+We implement an stdio-based MCP Server exposing four specialized tools. The agents consume these tools via `McpToolset` in [`app/agent.py`](app/agent.py#L96-L105).
 
 ### Human-in-the-Loop (HITL) Flow
-We use `RequestInput` in [`app/agent.py:request_appointment_confirmation`](file:///c:/Users/hp/OneDrive/Desktop/adk-worksspace/elderly-care-assistant/app/agent.py#L48-L89) to pause the workflow engine and request explicit user confirmation before writing any new appointments to the database.
+We use `RequestInput` in [`app/agent.py:request_appointment_confirmation`](app/agent.py#L48-L89) to pause the workflow engine and request explicit user confirmation before writing any new appointments to the database.
 
 ---
 
